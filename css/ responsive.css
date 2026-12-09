@@ -1,0 +1,141 @@
+
+@media (max-width: 950px) {
+    .menu {
+        gap: 14px;
+    }
+
+    .nav-actions {
+        gap: 5px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        gap: 25px;
+    }
+
+    .hero-image img {
+        height: 350px;
+    }
+}
+
+@media (max-width: 700px) {
+    .nav {
+        height: 70px;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: white;
+        flex-direction: column;
+        box-shadow: 0 10px 20px #00000010;
+    }
+
+    .menu.menu-open {
+        display: flex;
+    }
+
+    .nav-actions {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 45px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-image img {
+        height: 300px;
+    }
+
+    .floating-card {
+        left: 10px;
+    }
+
+    .stats {
+        gap: 22px;
+    }
+
+    .stats strong {
+        font-size: 20px;
+    }
+
+    .course-grid, .teacher-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-layout, .register-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .register-wrapper {
+        padding: 40px 4%;
+    }
+
+    .register-info h1 {
+        font-size: 32px;
+    }
+
+    .catalog-tools {
+        flex-direction: column;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .page-banner h1 {
+        font-size: 32px;
+    }
+
+    .detail-image {
+        height: 250px;
+    }
+}
+
+@media (max-width: 400px) {
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .stats {
+        gap: 15px;
+    }
+
+    .stats strong {
+        font-size: 18px;
+    }
+
+    .register-form {
+        padding: 22px;
+    }
+}

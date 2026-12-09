@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUVERSE — Онлайн-обучение</title>
+    <meta name="description" content="Онлайн-платформа для обучения новым профессиям.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <a href="#" class="logo" onclick="showPage('home')">
+            EDU<span>VERSE</span> 🎓
+        </a>
+
+        <nav class="menu">
+            <a href="#" onclick="showPage('home')">Главная</a>
+            <a href="#" onclick="showPage('courses')">Курсы</a>
+            <a href="#" onclick="showPage('categories')">Категории</a>
+            <a href="#" onclick="showPage('teachers')">Преподаватели</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="login-btn" onclick="showPage('register')">
+                Войти
+            </button>
+            <button class="register-btn" onclick="showPage('register')">
+                Регистрация
+            </button>
+        </div>
+
+        <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+    </div>
+</header>
+
+<main>
+
+    <!-- ГЛАВНАЯ -->
+    <section id="home" class="page active">
+        <div class="hero container">
+            <div class="hero-content">
+                <span class="hero-label">🚀 ТВОЁ БУДУЩЕЕ НАЧИНАЕТСЯ ЗДЕСЬ</span>
+                <h1>Учись сегодня,<br><span>достигай большего</span><br>завтра!</h1>
+                <p>
+                    Получай востребованные навыки, учись у профессионалов
+                    и открывай новые возможности вместе с EDUVERSE.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="primary-btn" onclick="showPage('courses')">
+                        Смотреть курсы →
+                    </button>
+                    <button class="outline-btn" onclick="showPage('teachers')">
+                        Наши преподаватели
+                    </button>
+                </div>
+
+                <div class="stats">
+                    <div><strong>120+</strong><small>Курсов</small></div>
+                    <div><strong>35+</strong><small>Преподавателей</small></div>
+                    <div><strong>5000+</strong><small>Студентов</small></div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900"
+                     alt="Студенты обучаются">
+                <div class="floating-card">⭐ Обучайся с удовольствием!</div>
+            </div>
+        </div>
+
+        <div class="container section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">НАШИ НАПРАВЛЕНИЯ</span>
+                    <h2>Категории обучения</h2>
+                </div>
+                <button class="text-btn" onclick="showPage('categories')">
+                    Все категории →
+                </button>
+            </div>
+            <div id="homeCategories" class="category-grid"></div>
+        </div>
+
+        <div class="container section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ПОПУЛЯРНОЕ</span>
+                    <h2>Популярные курсы</h2>
+                </div>
+                <button class="text-btn" onclick="showPage('courses')">
+                    Все курсы →
+                </button>
+            </div>
+            <div id="homeCourses" class="course-grid"></div>
+        </div>
+
+        <div class="cta-section container">
+            <h2>Готов изменить своё будущее?</h2>
+            <p>Начни обучение прямо сейчас!</p>
+            <button class="primary-btn" onclick="showPage('register')">
+                Присоединиться
+            </button>
+        </div>
+    </section>
+
+    <!-- КАТАЛОГ -->
+    <section id="courses" class="page">
+        <div class="page-banner">
+            <div class="container">
+                <span class="eyebrow">EDUVERSE / ОБУЧЕНИЕ</span>
+                <h1>Каталог курсов</h1>
+                <p>Выбери курс и начни развивать свои навыки.</p>
+            </div>
+        </div>
+
+        <div class="container section">
+            <div class="catalog-tools">
+                <input id="searchInput" type="search"
+                       placeholder="🔍 Поиск курса..."
+                       oninput="renderCourses()">
+
+                <select id="categoryFilter" onchange="renderCourses()">
+                    <option value="all">Все категории</option>
+                    <option value="Программирование">Программирование</option>
+                    <option value="Дизайн">Дизайн</option>
+                    <option value="Маркетинг">Маркетинг</option>
+                    <option value="Бизнес">Бизнес</option>
+                </select>
+            </div>
+
+            <div id="allCourses" class="course-grid"></div>
+        </div>
+    </section>
+
+    <!-- КАТЕГОРИИ -->
+    <section id="categories" class="page">
+        <div class="page-banner">
+            <div class="container">
+                <h1>Категории обучения</h1>
+                <p>Выбери направление, которое тебе интересно.</p>
+            </div>
+        </div>
+        <div class="container section">
+            <div id="allCategories" class="category-grid"></div>
+        </div>
+    </section>
+
+    <!-- ПРЕПОДАВАТЕЛИ -->
+    <section id="teachers" class="page">
+        <div class="page-banner">
+            <div class="container">
+                <h1>Наши преподаватели</h1>
+                <p>Учись у опытных специалистов и профессионалов.</p>
+            </div>
+        </div>
+        <div class="container section">
+            <div id="teacherGrid" class="teacher-grid"></div>
+        </div>
+    </section>
+
+    <!-- СТРАНИЦА КУРСА -->
+    <section id="courseDetails" class="page">
+        <div class="container section">
+            <button class="text-btn" onclick="showPage('courses')">
+                ← Назад к курсам
+            </button>
+            <div id="courseDetailContent"></div>
+        </div>
+    </section>
+
+    <!-- РЕГИСТРАЦИЯ -->
+    <section id="register" class="page">
+        <div class="register-wrapper">
+            <div class="register-info">
+                <span class="eyebrow">ТВОЙ ПУТЬ К УСПЕХУ</span>
+                <h1>Начни обучение вместе с EDUVERSE!</h1>
+                <p>Создай аккаунт и открой для себя мир знаний.</p>
+            </div>
+
+            <form id="registerForm" class="register-form">
+                <h2>Создать аккаунт</h2>
+                <p>Заполни форму для регистрации</p>
+
+                <label>Полное имя</label>
+                <input type="text" id="fullName"
+                       placeholder="Например, Али" required minlength="2">
+
+                <label>Email</label>
+                <input type="email" id="email"
+                       placeholder="example@gmail.com" required>
+
+                <label>Телефон</label>
+                <input type="tel" id="phone"
+                       placeholder="+992 900 00 00 00" required>
+
+                <label>Пароль</label>
+                <input type="password" id="password"
+                       placeholder="Минимум 6 символов" required minlength="6">
+
+                <button type="submit" class="primary-btn full-btn">
+                    Зарегистрироваться
+                </button>
+
+                <p id="registerMessage" class="message"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ЛИЧНЫЙ КАБИНЕТ -->
+    <section id="profile" class="page">
+        <div class="container section">
+            <h1>Личный кабинет</h1>
+            <div id="profileContent"></div>
+            <h2>Избранные курсы ❤️</h2>
+            <div id="favoriteCourses" class="course-grid"></div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <div>
+            <a href="#" class="logo">EDU<span>VERSE</span> 🎓</a>
+            <p>Образование открывает новые возможности.</p>
+        </div>
+
+        <div>
+            <h3>Навигация</h3>
+            <a href="#" onclick="showPage('home')">Главная</a>
+            <a href="#" onclick="showPage('courses')">Курсы</a>
+            <a href="#" onclick="showPage('teachers')">Преподаватели</a>
+        </div>
+
+        <div>
+            <h3>Контакты</h3>
+            <p>Email: info@eduverse.com</p>
+            <p>Таджикистан</p>
+        </div>
+    </div>
+    <div class="copyright">© 2026 EDUVERSE. Все права защищены.</div>
+</footer>
+
+<script src="data/courses.js"></script>
+<script src="data/teachers.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/register.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
